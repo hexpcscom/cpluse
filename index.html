@@ -1,429 +1,298 @@
+
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
   <meta charset="UTF-8">
-
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <meta name="theme-color" content="#070817">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#050611">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Countdown</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <style>
+    * {
+      box-sizing: border-box;
+    }
 
-    * { box-sizing: border-box; }
+    html {
+      width: 100%;
+      min-height: 100%;
+      background: #050611;
+    }
 
     body {
-
       margin: 0;
-
+      padding: 0;
+      width: 100%;
       min-height: 100vh;
-
+      min-height: 100dvh;
       overflow: hidden;
-
-      display: grid;
-
-      place-items: center;
-
-      background:
-
-        radial-gradient(ellipse at 18% 22%, rgba(35,83,177,.23), transparent 38%),
-
-        radial-gradient(ellipse at 82% 76%, rgba(114,55,190,.22), transparent 42%),
-
-        radial-gradient(ellipse at 52% 48%, #11132f 0%, #090b1d 46%, #050611 100%);
-
-      font-family: "DM Mono", monospace;
-
+      background: #050611;
       color: white;
-
+      font-family: "DM Mono", monospace;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
     }
 
     #stars {
-
       position: fixed;
-
       inset: 0;
-
       width: 100%;
-
       height: 100%;
-
+      z-index: 0;
       pointer-events: none;
-
     }
 
-    .aurora {
-
+    .space {
       position: fixed;
-
-      inset: -35%;
-
-      pointer-events: none;
-
-      background: conic-gradient(
-
-        from 180deg at 50% 50%,
-
-        transparent 0deg,
-
-        rgba(67,117,255,.09) 65deg,
-
-        transparent 130deg,
-
-        rgba(165,91,255,.10) 220deg,
-
-        transparent 300deg
-
-      );
-
-      filter: blur(70px);
-
-      animation: aurora 28s linear infinite;
-
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 20% 20%, rgba(52, 35, 115, 0.28), transparent 55%),
+        radial-gradient(ellipse at 80% 75%, rgba(25, 62, 130, 0.24), transparent 55%),
+        radial-gradient(ellipse at 50% 50%, #10112d 0%, #08091b 55%, #050611 100%);
     }
 
-    .wrap {
+    .nebula {
+      position: absolute;
+      width: 70vw;
+      height: 70vw;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.22;
+      animation: drift 18s ease-in-out infinite alternate;
+    }
 
-      position: relative;
+    .nebula.one {
+      background: #5429a8;
+      top: -30%;
+      left: -20%;
+    }
 
-      z-index: 1;
+    .nebula.two {
+      background: #174b9b;
+      bottom: -35%;
+      right: -20%;
+      animation-delay: -8s;
+    }
 
-      width: 100%;
+    .nebula.three {
+      background: #30206e;
+      top: 35%;
+      left: 40%;
+      width: 45vw;
+      height: 45vw;
+      animation-delay: -4s;
+    }
 
-      text-align: center;
-
-      animation: arrive 1.2s ease both;
-
+    @keyframes drift {
+      from {
+        transform: translate(0, 0) scale(1);
+      }
+      to {
+        transform: translate(8%, -6%) scale(1.2);
+      }
     }
 
     .countdown {
-
+      position: relative;
+      z-index: 2;
       display: flex;
-
-      align-items: baseline;
-
+      align-items: center;
       justify-content: center;
-
-      gap: clamp(3px, 1.1vw, 13px);
-
-      width: 100%;
-
       white-space: nowrap;
-
-      padding: 18px 0;
-
+      width: 100%;
+      padding: 0 12px;
+      font-size: clamp(18px, 5.2vw, 58px);
+      font-weight: 400;
+      letter-spacing: -0.07em;
+      text-shadow:
+        0 0 12px rgba(145, 137, 255, 0.65),
+        0 0 35px rgba(95, 92, 255, 0.35);
+      animation: appear 2s ease both;
     }
 
     .number {
-
       display: inline-block;
-
-      font-variant-numeric: tabular-nums;
-
-      font-size: clamp(20px, 6.2vw, 66px);
-
-      line-height: 1.15;
-
-      letter-spacing: -.07em;
-
-      color: #f3f5ff;
-
-      text-shadow: 0 0 22px rgba(112,200,255,.35);
-
+      min-width: 1ch;
+      text-align: center;
+      transition: opacity 0.2s ease;
     }
 
     .separator {
-
-      color: #9c9bdf;
-
-      font-size: clamp(19px, 5vw, 52px);
-
-      opacity: .8;
-
+      display: inline-block;
+      padding: 0 0.035em;
+      color: #a9a5ff;
+      opacity: 0.85;
     }
 
-    .millis-number {
-
-      color: #c4aaff;
-
-      font-size: clamp(16px, 4.2vw, 43px);
-
+    .milliseconds {
+      font-size: 0.72em;
+      opacity: 0.85;
+      align-self: center;
+      padding-left: 0.04em;
     }
 
-    .glow {
-
-      position: fixed;
-
-      width: 420px;
-
-      height: 420px;
-
-      border-radius: 50%;
-
-      pointer-events: none;
-
-      background: radial-gradient(circle, rgba(70,122,255,.11), transparent 68%);
-
-      left: -180px;
-
-      top: 42%;
-
-      animation: float 12s ease-in-out infinite;
-
-    }
-
-    .glow.two {
-
-      left: auto;
-
-      top: -210px;
-
-      right: -170px;
-
-      background: radial-gradient(circle, rgba(163,91,255,.13), transparent 68%);
-
-      animation-delay: -5s;
-
-    }
-
-    @keyframes arrive {
-
+    @keyframes appear {
       from {
-
         opacity: 0;
-
-        transform: translateY(18px) scale(.985);
-
+        transform: translateY(12px);
+        filter: blur(8px);
       }
-
       to {
-
         opacity: 1;
-
-        transform: translateY(0) scale(1);
-
+        transform: translateY(0);
+        filter: blur(0);
       }
-
     }
 
-    @keyframes aurora {
-
-      to { transform: rotate(360deg); }
-
-    }
-
-    @keyframes float {
-
-      50% { transform: translate(35px,-25px) scale(1.12); }
-
-    }
-
-    @media (max-width: 560px) {
-
-      .countdown { gap: 3px; }
-
-      .number { font-size: clamp(17px, 6vw, 30px); }
-
-      .separator { font-size: clamp(16px, 5vw, 25px); }
-
-      .millis-number { font-size: clamp(13px, 4.2vw, 21px); }
-
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-
-      *, *::before, *::after {
-
-        animation-duration: .01ms !important;
-
+    @media (max-width: 480px) {
+      .countdown {
+        font-size: clamp(15px, 5.1vw, 24px);
+        letter-spacing: -0.075em;
+        padding: 0 8px;
       }
-
     }
 
+    @media (max-width: 350px) {
+      .countdown {
+        font-size: 4.7vw;
+      }
+    }
   </style>
-
 </head>
 
 <body>
+  <div class="space">
+    <div class="nebula one"></div>
+    <div class="nebula two"></div>
+    <div class="nebula three"></div>
+  </div>
 
   <canvas id="stars"></canvas>
 
-  <div class="aurora"></div>
-
-  <div class="glow"></div>
-
-  <div class="glow two"></div>
-
-  <main class="wrap">
-
-    <section class="countdown">
-
-      <span class="number" id="days">0000</span>
-
-      <span class="separator">:</span>
-
-      <span class="number" id="hours">00</span>
-
-      <span class="separator">:</span>
-
-      <span class="number" id="minutes">00</span>
-
-      <span class="separator">:</span>
-
-      <span class="number" id="seconds">00</span>
-
-      <span class="separator">.</span>
-
-      <span class="number millis-number" id="milliseconds">000</span>
-
-    </section>
-
-  </main>
+  <div class="countdown" id="countdown">
+    <span class="number" id="days">0000</span>
+    <span class="separator">:</span>
+    <span class="number" id="hours">00</span>
+    <span class="separator">:</span>
+    <span class="number" id="minutes">00</span>
+    <span class="separator">:</span>
+    <span class="number" id="seconds">00</span>
+    <span class="separator">.</span>
+    <span class="number milliseconds" id="milliseconds">000</span>
+  </div>
 
   <script>
+    // March 25, 2031 at midnight in the visitor's local timezone.
+    const targetDate = new Date(2031, 2, 25, 0, 0, 0, 0).getTime();
 
-    // March 25, 2031 at midnight, visitor's local time
-
-    const target = new Date(2031, 2, 25, 0, 0, 0, 0).getTime();
-
-    const el = id => document.getElementById(id);
-
-    const pad = (value, length = 2) =>
-
-      String(value).padStart(length, "0");
+    const daysElement = document.getElementById("days");
+    const hoursElement = document.getElementById("hours");
+    const minutesElement = document.getElementById("minutes");
+    const secondsElement = document.getElementById("seconds");
+    const millisecondsElement = document.getElementById("milliseconds");
 
     function updateCountdown() {
+      const now = Date.now();
+      let difference = Math.max(0, targetDate - now);
 
-      const remaining = Math.max(0, target - Date.now());
+      const days = Math.floor(difference / 86400000);
+      difference %= 86400000;
 
-      const days = Math.floor(remaining / 86400000);
+      const hours = Math.floor(difference / 3600000);
+      difference %= 3600000;
 
-      const hours = Math.floor((remaining % 86400000) / 3600000);
+      const minutes = Math.floor(difference / 60000);
+      difference %= 60000;
 
-      const minutes = Math.floor((remaining % 3600000) / 60000);
+      const seconds = Math.floor(difference / 1000);
+      const milliseconds = difference % 1000;
 
-      const seconds = Math.floor((remaining % 60000) / 1000);
-
-      const milliseconds = remaining % 1000;
-
-      el("days").textContent = pad(days, 4);
-
-      el("hours").textContent = pad(hours);
-
-      el("minutes").textContent = pad(minutes);
-
-      el("seconds").textContent = pad(seconds);
-
-      el("milliseconds").textContent = pad(milliseconds, 3);
-
+      daysElement.textContent = String(days).padStart(4, "0");
+      hoursElement.textContent = String(hours).padStart(2, "0");
+      minutesElement.textContent = String(minutes).padStart(2, "0");
+      secondsElement.textContent = String(seconds).padStart(2, "0");
+      millisecondsElement.textContent = String(milliseconds).padStart(3, "0");
     }
 
     updateCountdown();
-
     setInterval(updateCountdown, 37);
 
     // Animated starfield
-
     const canvas = document.getElementById("stars");
-
     const ctx = canvas.getContext("2d");
 
     let stars = [];
 
-    let width = 0;
+    function resizeCanvas() {
+      const dpr = window.devicePixelRatio || 1;
 
-    let height = 0;
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
 
-    let dpr = 1;
-
-    function resize() {
-
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-      width = window.innerWidth;
-
-      height = window.innerHeight;
-
-      canvas.width = width * dpr;
-
-      canvas.height = height * dpr;
-
-      canvas.style.width = width + "px";
-
-      canvas.style.height = height + "px";
+      canvas.style.width = window.innerWidth + "px";
+      canvas.style.height = window.innerHeight + "px";
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = Math.min(230, Math.floor(width * height / 6500));
-
-      stars = Array.from({ length: count }, () => ({
-
-        x: Math.random() * width,
-
-        y: Math.random() * height,
-
-        r: Math.random() * 1.25 + .2,
-
-        phase: Math.random() * Math.PI * 2,
-
-        speed: Math.random() * .0009 + .00025
-
-      }));
-
+      createStars();
     }
 
-    let last = 0;
+    function createStars() {
+      stars = [];
 
-    function draw(time) {
+      const count = Math.floor(
+        (window.innerWidth * window.innerHeight) / 1800
+      );
 
-      if (time - last > 45) {
+      for (let i = 0; i < count; i++) {
+        stars.push({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          radius: Math.random() * 1.4 + 0.2,
+          opacity: Math.random() * 0.7 + 0.15,
+          speed: Math.random() * 0.008 + 0.002,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+    }
 
-        last = time;
+    let animationFrame = 0;
 
-        ctx.clearRect(0, 0, width, height);
+    function animateStars() {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
-        for (const star of stars) {
+      const time = Date.now() * 0.001;
 
-          const alpha = .25 +
+      for (const star of stars) {
+        const twinkle =
+          0.5 + Math.sin(time * star.speed * 100 + star.phase) * 0.5;
 
-            (Math.sin(time * star.speed + star.phase) + 1) * .32;
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
 
-          ctx.beginPath();
-
-          ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
-
-          ctx.fillStyle = `rgba(204,218,255,${alpha})`;
-
-          ctx.shadowBlur = star.r > 1 ? 8 : 0;
-
-          ctx.shadowColor = "rgba(130,170,255,.8)";
-
-          ctx.fill();
-
-        }
-
-        ctx.shadowBlur = 0;
-
+        ctx.fillStyle = `rgba(210, 215, 255, ${star.opacity * twinkle})`;
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = "rgba(140, 150, 255, 0.8)";
+        ctx.fill();
       }
 
-      requestAnimationFrame(draw);
-
+      ctx.shadowBlur = 0;
+      animationFrame = requestAnimationFrame(animateStars);
     }
 
-    window.addEventListener("resize", resize);
+    window.addEventListener("resize", resizeCanvas);
 
-    resize();
-
-    requestAnimationFrame(draw);
-
+    resizeCanvas();
+    animateStars();
   </script>
-
 </body>
-
 </html>
