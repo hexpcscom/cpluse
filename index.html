@@ -1,298 +1,373 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#050611">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Countdown</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#070817">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title></title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-  <style>
-    * {
-      box-sizing: border-box;
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #070817;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #e9eaff;
+    font-family: 'DM Mono', monospace;
+}
+
+.space {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 50%, #171638 0%, #0c1027 45%, #070817 100%);
+}
+
+.nebula {
+    position: absolute;
+    width: 75vw;
+    height: 65vh;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.18;
+    pointer-events: none;
+}
+
+.nebula.one {
+    background: #3435a0;
+    top: 5%;
+    left: -20%;
+    animation: galaxyDrift 45s ease-in-out infinite alternate;
+}
+
+.nebula.two {
+    background: #542b9b;
+    bottom: -15%;
+    right: -20%;
+    animation: galaxyDrift 55s ease-in-out infinite alternate-reverse;
+}
+
+.nebula.three {
+    background: #174e91;
+    top: 35%;
+    left: 35%;
+    opacity: 0.1;
+    animation: galaxyDrift 38s ease-in-out infinite alternate;
+}
+
+@keyframes galaxyDrift {
+    from { transform: translateX(-8%) translateY(-4%) scale(1); }
+    to { transform: translateX(12%) translateY(5%) scale(1.15); }
+}
+
+#stars {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.countdown {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(12px, 3vw, 38px);
+    padding: 20px;
+    opacity: 0;
+    filter: blur(12px);
+    transform: translateY(18px);
+    animation: entrance 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes entrance {
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
     }
+}
 
-    html {
-      width: 100%;
-      min-height: 100%;
-      background: #050611;
-    }
+.unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+}
 
-    body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      min-height: 100vh;
-      min-height: 100dvh;
-      overflow: hidden;
-      background: #050611;
-      color: white;
-      font-family: "DM Mono", monospace;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
+.label {
+    color: #a6a4dc;
+    font-size: clamp(9px, 1.2vw, 12px);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.8;
+}
 
-    #stars {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
+.number {
+    font-size: clamp(23px, 4.2vw, 48px);
+    font-weight: 400;
+    letter-spacing: -2px;
+    font-variant-numeric: tabular-nums;
+    color: #f0efff;
+    text-shadow: 0 0 22px rgba(139, 137, 255, 0.22);
+}
 
-    .space {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse at 20% 20%, rgba(52, 35, 115, 0.28), transparent 55%),
-        radial-gradient(ellipse at 80% 75%, rgba(25, 62, 130, 0.24), transparent 55%),
-        radial-gradient(ellipse at 50% 50%, #10112d 0%, #08091b 55%, #050611 100%);
-    }
-
-    .nebula {
-      position: absolute;
-      width: 70vw;
-      height: 70vw;
-      border-radius: 50%;
-      filter: blur(100px);
-      opacity: 0.22;
-      animation: drift 18s ease-in-out infinite alternate;
-    }
-
-    .nebula.one {
-      background: #5429a8;
-      top: -30%;
-      left: -20%;
-    }
-
-    .nebula.two {
-      background: #174b9b;
-      bottom: -35%;
-      right: -20%;
-      animation-delay: -8s;
-    }
-
-    .nebula.three {
-      background: #30206e;
-      top: 35%;
-      left: 40%;
-      width: 45vw;
-      height: 45vw;
-      animation-delay: -4s;
-    }
-
-    @keyframes drift {
-      from {
-        transform: translate(0, 0) scale(1);
-      }
-      to {
-        transform: translate(8%, -6%) scale(1.2);
-      }
-    }
-
+@media (max-width: 600px) {
     .countdown {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      white-space: nowrap;
-      width: 100%;
-      padding: 0 12px;
-      font-size: clamp(18px, 5.2vw, 58px);
-      font-weight: 400;
-      letter-spacing: -0.07em;
-      text-shadow:
-        0 0 12px rgba(145, 137, 255, 0.65),
-        0 0 35px rgba(95, 92, 255, 0.35);
-      animation: appear 2s ease both;
+        gap: 12px;
+        padding: 10px;
     }
 
     .number {
-      display: inline-block;
-      min-width: 1ch;
-      text-align: center;
-      transition: opacity 0.2s ease;
+        font-size: clamp(19px, 4.5vw, 27px);
+        letter-spacing: -1.5px;
     }
 
-    .separator {
-      display: inline-block;
-      padding: 0 0.035em;
-      color: #a9a5ff;
-      opacity: 0.85;
+    .label {
+        font-size: 8px;
+        letter-spacing: 1px;
     }
 
-    .milliseconds {
-      font-size: 0.72em;
-      opacity: 0.85;
-      align-self: center;
-      padding-left: 0.04em;
+    .unit {
+        gap: 8px;
+    }
+}
+
+@media (max-width: 350px) {
+    .countdown {
+        gap: 8px;
     }
 
-    @keyframes appear {
-      from {
-        opacity: 0;
-        transform: translateY(12px);
-        filter: blur(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-        filter: blur(0);
-      }
+    .number {
+        font-size: 18px;
     }
 
-    @media (max-width: 480px) {
-      .countdown {
-        font-size: clamp(15px, 5.1vw, 24px);
-        letter-spacing: -0.075em;
-        padding: 0 8px;
-      }
+    .label {
+        font-size: 7px;
     }
-
-    @media (max-width: 350px) {
-      .countdown {
-        font-size: 4.7vw;
-      }
-    }
-  </style>
+}
+</style>
 </head>
 
 <body>
-  <div class="space">
+
+<div class="space">
     <div class="nebula one"></div>
     <div class="nebula two"></div>
     <div class="nebula three"></div>
-  </div>
+    <canvas id="stars"></canvas>
+</div>
 
-  <canvas id="stars"></canvas>
+<div class="countdown">
+    <div class="unit">
+        <span class="label">Years</span>
+        <span class="number" id="years">0</span>
+    </div>
 
-  <div class="countdown" id="countdown">
-    <span class="number" id="days">0000</span>
-    <span class="separator">:</span>
-    <span class="number" id="hours">00</span>
-    <span class="separator">:</span>
-    <span class="number" id="minutes">00</span>
-    <span class="separator">:</span>
-    <span class="number" id="seconds">00</span>
-    <span class="separator">.</span>
-    <span class="number milliseconds" id="milliseconds">000</span>
-  </div>
+    <div class="unit">
+        <span class="label">Days</span>
+        <span class="number" id="days">000</span>
+    </div>
 
-  <script>
-    // March 25, 2031 at midnight in the visitor's local timezone.
-    const targetDate = new Date(2031, 2, 25, 0, 0, 0, 0).getTime();
+    <div class="unit">
+        <span class="label">Hours</span>
+        <span class="number" id="hours">00</span>
+    </div>
 
-    const daysElement = document.getElementById("days");
-    const hoursElement = document.getElementById("hours");
-    const minutesElement = document.getElementById("minutes");
-    const secondsElement = document.getElementById("seconds");
-    const millisecondsElement = document.getElementById("milliseconds");
+    <div class="unit">
+        <span class="label">Minutes</span>
+        <span class="number" id="minutes">00</span>
+    </div>
 
-    function updateCountdown() {
-      const now = Date.now();
-      let difference = Math.max(0, targetDate - now);
+    <div class="unit">
+        <span class="label">Seconds</span>
+        <span class="number" id="seconds">00.000</span>
+    </div>
+</div>
 
-      const days = Math.floor(difference / 86400000);
-      difference %= 86400000;
+<script>
+const targetDate = new Date(2031, 2, 25, 0, 0, 0, 0);
 
-      const hours = Math.floor(difference / 3600000);
-      difference %= 3600000;
+function addYears(date, amount) {
+    const result = new Date(date);
+    const originalMonth = result.getMonth();
+    const originalDay = result.getDate();
 
-      const minutes = Math.floor(difference / 60000);
-      difference %= 60000;
+    result.setDate(1);
+    result.setFullYear(result.getFullYear() + amount);
+    result.setMonth(originalMonth);
 
-      const seconds = Math.floor(difference / 1000);
-      const milliseconds = difference % 1000;
+    const lastDay = new Date(
+        result.getFullYear(),
+        result.getMonth() + 1,
+        0
+    ).getDate();
 
-      daysElement.textContent = String(days).padStart(4, "0");
-      hoursElement.textContent = String(hours).padStart(2, "0");
-      minutesElement.textContent = String(minutes).padStart(2, "0");
-      secondsElement.textContent = String(seconds).padStart(2, "0");
-      millisecondsElement.textContent = String(milliseconds).padStart(3, "0");
+    result.setDate(Math.min(originalDay, lastDay));
+    return result;
+}
+
+function updateCountdown() {
+    const now = new Date();
+
+    if (now >= targetDate) {
+        document.getElementById("years").textContent = "0";
+        document.getElementById("days").textContent = "000";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00.000";
+        return;
     }
 
-    updateCountdown();
-    setInterval(updateCountdown, 37);
+    let years = targetDate.getFullYear() - now.getFullYear();
+    let yearAnchor = addYears(now, years);
 
-    // Animated starfield
-    const canvas = document.getElementById("stars");
-    const ctx = canvas.getContext("2d");
-
-    let stars = [];
-
-    function resizeCanvas() {
-      const dpr = window.devicePixelRatio || 1;
-
-      canvas.width = window.innerWidth * dpr;
-      canvas.height = window.innerHeight * dpr;
-
-      canvas.style.width = window.innerWidth + "px";
-      canvas.style.height = window.innerHeight + "px";
-
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      createStars();
+    if (yearAnchor > targetDate) {
+        years--;
+        yearAnchor = addYears(now, years);
     }
 
-    function createStars() {
-      stars = [];
+    const remaining = targetDate.getTime() - yearAnchor.getTime();
 
-      const count = Math.floor(
-        (window.innerWidth * window.innerHeight) / 1800
-      );
+    const days = Math.floor(remaining / 86400000);
+    const afterDays = remaining - days * 86400000;
 
-      for (let i = 0; i < count; i++) {
-        stars.push({
-          x: Math.random() * window.innerWidth,
-          y: Math.random() * window.innerHeight,
-          radius: Math.random() * 1.4 + 0.2,
-          opacity: Math.random() * 0.7 + 0.15,
-          speed: Math.random() * 0.008 + 0.002,
-          phase: Math.random() * Math.PI * 2
-        });
-      }
+    const hours = Math.floor(afterDays / 3600000);
+    const afterHours = afterDays - hours * 3600000;
+
+    const minutes = Math.floor(afterHours / 60000);
+    const afterMinutes = afterHours - minutes * 60000;
+
+    const seconds = Math.floor(afterMinutes / 1000);
+    const milliseconds = afterMinutes % 1000;
+
+    document.getElementById("years").textContent = String(years);
+
+    document.getElementById("days").textContent =
+        String(days).padStart(3, "0");
+
+    document.getElementById("hours").textContent =
+        String(hours).padStart(2, "0");
+
+    document.getElementById("minutes").textContent =
+        String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds").textContent =
+        String(seconds).padStart(2, "0") + "." +
+        String(milliseconds).padStart(3, "0");
+}
+
+updateCountdown();
+setInterval(updateCountdown, 37);
+
+
+/* STARFIELD */
+
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+let width, height, stars = [];
+let lastTime = 0;
+
+const STAR_COUNT = 190;
+
+function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    width = window.innerWidth;
+    height = window.innerHeight;
+
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function createStar(randomPosition = true) {
+    return {
+        x: randomPosition ? Math.random() * width : width + Math.random() * 100,
+        y: Math.random() * height,
+        radius: Math.random() * 1.3 + 0.3,
+        speed: Math.random() * 17 + 9,
+        opacity: Math.random() * 0.65 + 0.2,
+        phase: Math.random() * Math.PI * 2,
+        twinkleSpeed: Math.random() * 2 + 1
+    };
+}
+
+function initializeStars() {
+    stars = [];
+
+    for (let i = 0; i < STAR_COUNT; i++) {
+        stars.push(createStar(true));
     }
+}
 
-    let animationFrame = 0;
+function animateStars(time) {
+    const delta = Math.min((time - lastTime) / 1000 || 0, 0.05);
+    lastTime = time;
 
-    function animateStars() {
-      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    ctx.clearRect(0, 0, width, height);
 
-      const time = Date.now() * 0.001;
+    for (const star of stars) {
+        star.x -= star.speed * delta;
+        star.phase += star.twinkleSpeed * delta;
 
-      for (const star of stars) {
-        const twinkle =
-          0.5 + Math.sin(time * star.speed * 100 + star.phase) * 0.5;
+        if (star.x < -15) {
+            Object.assign(star, createStar(false));
+        }
+
+        const twinkle = 0.55 + Math.sin(star.phase) * 0.35;
+        const alpha = star.opacity * twinkle;
 
         ctx.beginPath();
+        ctx.strokeStyle = `rgba(190, 195, 255, ${alpha * 0.25})`;
+        ctx.lineWidth = star.radius;
+        ctx.moveTo(star.x, star.y);
+        ctx.lineTo(star.x + star.speed * 0.12, star.y);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(225, 230, 255, ${alpha})`;
         ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
-
-        ctx.fillStyle = `rgba(210, 215, 255, ${star.opacity * twinkle})`;
-        ctx.shadowBlur = 8;
-        ctx.shadowColor = "rgba(140, 150, 255, 0.8)";
         ctx.fill();
-      }
-
-      ctx.shadowBlur = 0;
-      animationFrame = requestAnimationFrame(animateStars);
     }
 
-    window.addEventListener("resize", resizeCanvas);
+    requestAnimationFrame(animateStars);
+}
 
+resizeCanvas();
+initializeStars();
+requestAnimationFrame(animateStars);
+
+window.addEventListener("resize", () => {
     resizeCanvas();
-    animateStars();
-  </script>
+    initializeStars();
+});
+</script>
+
 </body>
 </html>
